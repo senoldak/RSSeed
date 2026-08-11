@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>RSSeed</title>
+</head>
+<body>
+  <!--
+  THESIS: RSSeed is a phosphor terminal for your feed stream. Your subscriptions are a live signal; reading is scanning that signal on a phosphor CRT.
+  OWN-WORLD: P1 green phosphor on curved night glass. History dims to afterimage behind you; the active line blooms. One monospace face, a continuous transcript, prompts typed at the cursor. Three themes are three phosphor chemistries: P1 green, amber, white.
+  STORY: You boot RSSeed, type a query at the prompt, channel through feeds, scan the unread transcript, open an article as a full-bleed readout, then the log.
+  FIRST VIEWPORT: Status bar (brand · channel count · unread count · clock), a typed search prompt, an add prompt with bracket-command keys, then the channel/transcript grid below.
+  FORM+FINISH: Scanline and vignette glass over everything. Bracket commands [Refresh], prompt marks (>), star (*) for favorites. States: dim afterimage for read, bloom for active, glitch for errors, "loading…" standby.
+  -->
+  <header class="statusbar">
+    <span class="brand">RSSeed</span>
+    <span class="status-meta" id="status-meta">— connecting</span>
+    <span class="clock" id="clock"></span>
+  </header>
+  <section class="cmd-row">
+    <label class="prompt" for="search">search:</label>
+    <input id="search" type="search" placeholder="search articles…" autocomplete="off" />
+  </section>
+  <section class="cmd-row">
+    <label class="prompt" for="url-input">add:</label>
+    <input id="url-input" type="text" placeholder="page or feed URL" autocomplete="off" />
+    <button id="btn-add-page" class="btn" title="Add feed">[Add]</button>
+    <button id="btn-detect" class="btn" title="Find feeds on this page">[Detect]</button>
+  </section>
+  <nav class="actions">
+    <button id="btn-opml-in" class="btn" title="Import OPML">[OPML+]</button>
+    <button id="btn-opml-out" class="btn" title="Export OPML">[OPML-]</button>
+    <button id="btn-refresh" class="btn" title="Refresh now">[Refresh]</button>
+    <button id="btn-settings" class="btn" title="Settings">[Settings]</button>
+  </nav>
+  <nav class="filters">
+    <button data-filter="all" class="filter active">[All]</button>
+    <button data-filter="unread" class="filter">[Unread]</button>
+    <button data-filter="favorites" class="filter">[Favorites]</button>
+  </nav>
+  <main>
+    <aside id="feed-list">
+      <div class="feed-list-head" id="feed-list-head" role="button" tabindex="0" title="sources">
+        <span class="feed-head-toggle" id="feed-head-toggle">[v]</span>
+        <span class="feed-head-label">sources</span>
+      </div>
+      <div id="feed-list-items"></div>
+    </aside>
+    <section id="article-list"></section>
+    <article id="reader" class="hidden"></article>
+  </main>
+  <input id="opml-file" type="file" accept=".opml,.xml" hidden />
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Settings</h2>
+      <label class="setting">Update interval
+        <select id="set-interval">
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+          <option value="60">60 min</option>
+        </select>
+      </label>
+      <label class="setting"><input id="set-notif" type="checkbox" /> New article notifications</label>
+      <label class="setting"><input id="set-autoread" type="checkbox" /> Mark as read on click</label>
+      <div class="modal-actions">
+        <button id="modal-close" class="btn">[Close]</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./sidepanel.js"></script>
+</body>
+</html>
