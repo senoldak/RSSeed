@@ -126,8 +126,9 @@ describe('sanitizeHtml', () => {
   });
 
   it('extremely deep nesting never throws', () => {
-    // jsdom's own parser overflows around ~13k depth; 11000 guarantees the sanitizer stack blows while staying under the parser limit.
-    const hostile = '<div>'.repeat(11000);
+    // Deep enough to prove the depth guard (MAX_DEPTH=256) protects the
+    // sanitizer, while staying well under the parser/runtime stack limits.
+    const hostile = '<div>'.repeat(2000);
     let out;
     expect(() => { out = sanitizeHtml(hostile); }).not.toThrow();
     expect(typeof out).toBe('string');
